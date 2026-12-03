@@ -2,11 +2,25 @@ name: Daily Tieba Sign-In
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Verify trigger only (no sign-in or notifications)'
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: '30 17 * * *'  # UTC 17:30 = 北京时间次日 01:30
 
 jobs:
+  trigger-check:
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo 'External trigger verified. No sign-in or notifications.'
+
   signin:
+    if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
     runs-on: ubuntu-latest
 
     steps:
