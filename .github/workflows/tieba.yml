@@ -8,8 +8,6 @@ on:
         type: boolean
         required: false
         default: false
-  schedule:
-    - cron: '30 17 * * *'  # UTC 17:30 = 北京时间次日 01:30
 
 jobs:
   trigger-check:
